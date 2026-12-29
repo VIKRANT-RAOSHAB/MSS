@@ -132,6 +132,48 @@
       .org-tier-connector::before { display: none; }
     }
   </style>
+<style>
+body{background:radial-gradient(at 10% 15%,#f6d58a66,transparent 40%),radial-gradient(at 90% 45%,#7fa8e066,transparent 45%),#e9eef6!important;background-attachment:fixed!important}
+[class~="bg-white"],[class~="bg-white/95"]{background-color:rgba(255,255,255,.55)!important;border-color:rgba(255,255,255,.7)!important}
+header,[class~="bg-white"][class*="rounded"]{-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+[class~="bg-slate-50"],[class~="bg-slate-100"]{background-color:rgba(255,255,255,.3)!important}
+.modal [class~="bg-white"]{background-color:rgba(255,255,255,.92)!important}
+html.dark{color-scheme:dark}
+html.dark body{background:radial-gradient(at 10% 15%,#d99b2630,transparent 40%),radial-gradient(at 90% 45%,#274e8270,transparent 45%),#071220!important;color:#e2e8f0!important}
+html.dark :is([class~="bg-white"],[class~="bg-white/95"]){background-color:rgba(16,37,66,.55)!important;border-color:rgba(255,255,255,.14)!important}
+html.dark .modal [class~="bg-white"]{background-color:rgba(11,25,44,.96)!important}
+html.dark :is([class~="bg-slate-50"],[class~="bg-slate-100"],[class~="bg-amber-50"]){background-color:rgba(255,255,255,.05)!important}
+html.dark :is([class*="text-navy-900"]:not([class*=":text-navy-900"]),[class~="text-navy-800"],[class~="text-slate-900"],[class~="text-slate-800"]){color:#f1f5f9!important}
+html.dark :is([class~="text-slate-700"],[class~="text-slate-600"],[class~="text-slate-500"]){color:#b6c2d4!important}
+html.dark :is([class*="border-slate-"]){border-color:rgba(255,255,255,.12)!important}
+html.dark :is(input,select,textarea){background-color:#0b192c!important;color:#f1f5f9!important;border-color:#33507a!important}
+.soc{display:flex;align-items:center;justify-content:center;padding:12px;border-radius:12px;color:#fff;font-weight:700;font-size:14px;text-align:center}
+.fab{position:fixed;right:20px;z-index:45;display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:999px;box-shadow:0 8px 24px #0005;font-weight:700}
+#waFab{bottom:calc(20px + env(safe-area-inset-bottom));padding:0 18px;background:#0b7a3b;color:#fff}
+#themeFab{bottom:calc(84px + env(safe-area-inset-bottom));width:52px;background:#0b192ccc;color:#fff;border:1px solid #fff4;font-size:22px}
+</style>
+<script>try{var t=localStorage.getItem('theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&display=swap">
+<style>
+h1,h2,h3{font-family:Sora,Inter,sans-serif!important;font-weight:700!important;letter-spacing:-.025em;text-wrap:balance}
+p{text-wrap:pretty}
+[class~="bg-white"],[class~="bg-white/95"]{background-color:rgba(255,255,255,.28)!important;border-color:rgba(255,255,255,.65)!important}
+header,[class~="bg-white"][class*="rounded"]{-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+[class~="bg-white"][class*="rounded"]{box-shadow:inset 0 1px 0 #fff9,0 20px 50px -24px #0b192c55!important}
+[class~="bg-slate-50"],[class~="bg-slate-100"]{background-color:rgba(255,255,255,.14)!important}
+html.dark :is([class~="bg-white"],[class~="bg-white/95"]){background-color:rgba(16,37,66,.28)!important;border-color:rgba(255,255,255,.16)!important}
+html.dark [class~="bg-white"][class*="rounded"]{box-shadow:inset 0 1px 0 #ffffff1f,0 20px 50px -24px #000c!important}
+.modal [class~="bg-white"]{background-color:rgba(255,255,255,.94)!important}
+html.dark .modal [class~="bg-white"]{background-color:rgba(11,25,44,.96)!important}
+a,button{transition:transform .18s,background-color .18s,color .18s}
+:focus-visible{outline:3px solid #d99b26;outline-offset:3px}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:12px;font-weight:600}
+.logos a{display:flex;flex-direction:column;align-items:center;gap:8px}
+.logos i{width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:18px;color:#fff;font-size:26px;box-shadow:inset 0 1px 0 #fff6,0 8px 18px -8px #0008}
+.logos a:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){a,button{transition:none}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-navy-900">
 
@@ -1358,6 +1400,8 @@
             </div>
           </div>
 
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6"><h3 class="text-base font-bold text-navy-900 mb-3">Connect with us</h3><div class="logos"><a href="https://wa.me/918922928172?text=Hello%20Madhav%20Security%20Service%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" style="background:#0b7a3b" aria-hidden="true"></i><span>WhatsApp</span></a><a href="https://www.instagram.com/madhavsecurityservicesindia" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" style="background:#b52a6f" aria-hidden="true"></i><span>Instagram</span></a><a href="https://www.facebook.com/share/1CW9hr1s42/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f" style="background:#1462c4" aria-hidden="true"></i><span>Facebook</span></a><a href="https://www.linkedin.com/in/saurabh-yadav-27b804395" target="_blank" rel="noopener noreferrer" aria-label="Saurabh Yadav on LinkedIn"><i class="fa-brands fa-linkedin-in" style="background:#0a5c99" aria-hidden="true"></i><span>LinkedIn</span></a></div></div>
+
           <div id="inquiryHistoryBox" class="hidden bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-navy-900">Your Recent Inquiries</span>
@@ -1369,7 +1413,7 @@
 
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8">
           <h3 class="text-2xl font-extrabold text-navy-900">Request Security & Manpower</h3>
-          <p class="text-sm text-slate-500 mt-1 mb-6">Submit your site requirement to compose an email directly to madhavscrtsvcs@gmail.com.</p>
+          <p class="text-sm text-slate-500 mt-1 mb-6">Submit your site requirement and it will be sent to madhavscrtsvcs@gmail.com.</p>
 
           <form id="contactForm" class="space-y-4" novalidate>
             <div class="grid sm:grid-cols-2 gap-4">
@@ -1477,7 +1521,7 @@
   </footer>
 
   <!-- Floating Back to Top -->
-  <button id="backToTopBtn" type="button" aria-label="Back to top" class="hidden fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-navy-900 hover:bg-gold-500 text-white hover:text-navy-950 shadow-xl border border-white/20 items-center justify-center transition">
+  <button id="backToTopBtn" type="button" aria-label="Back to top" class="hidden fixed bottom-[148px] right-5 z-30 w-11 h-11 rounded-full bg-navy-900 hover:bg-gold-500 text-white hover:text-navy-950 shadow-xl border border-white/20 items-center justify-center transition">
     <i data-lucide="arrow-up" class="w-5 h-5"></i>
   </button>
 
@@ -2637,16 +2681,21 @@
 
       const OFFICIAL_EMAIL = 'madhavscrtsvcs@gmail.com';
 
-      function triggerEmailClient(subject, bodyLines) {
+      function sendDirect(subject, bodyLines) {
         const body = bodyLines.join('\n');
         const mailtoUrl = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        const link = document.createElement('a');
-        link.href = mailtoUrl;
-        link.style.display = 'none';
-        document.body.appendChild(link);
-        link.click();
-        setTimeout(() => link.remove(), 300);
-        return mailtoUrl;
+        showToast('Sending your request…');
+        fetch(`https://formsubmit.co/ajax/${OFFICIAL_EMAIL}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ _subject: subject, message: body })
+        })
+          .then((r) => r.json())
+          .then((d) => {
+            if (String(d.success) !== 'true') throw new Error(d.message);
+            showToast('Sent. Our team will contact you.');
+          })
+          .catch(() => showEmailConfirmationToast('Could not send. Please use the email app link below.', mailtoUrl));
       }
 
       function showEmailConfirmationToast(message, mailtoUrl) {
@@ -2659,7 +2708,7 @@
             <span class="font-medium leading-snug">${escapeHtml(message)}</span>
           </div>
           <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/15">
-            <a href="${mailtoUrl}" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Open email app again</a>
+            <a href="${mailtoUrl}" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Open email app</a>
             <button type="button" class="close-toast text-xs text-slate-400 hover:text-white">Dismiss</button>
           </div>
         `;
@@ -2698,7 +2747,7 @@
         const cservice = serviceEl.value;
         const cmsg = msgEl.value.trim();
         recordInquiry('Quote', cname, cphone, cservice);
-        const mailtoUrl = triggerEmailClient(
+        sendDirect(
           `Security Inquiry: ${cservice} - ${cname}`,
           [
             'Hello Madhav Security Service Team,',
@@ -2716,7 +2765,6 @@
           ]
         );
         form.reset();
-        showEmailConfirmationToast(`Email prepared for ${OFFICIAL_EMAIL}. Please press Send in your email client.`, mailtoUrl);
       });
 
       document.getElementById('modalInquiryForm').addEventListener('submit', (e) => {
@@ -2728,7 +2776,7 @@
         if (!name || !details) { showToast('Please complete all required fields.', 'error'); return; }
         if (!isValidPhone(phone)) { showToast('Enter a valid 10-digit mobile number.', 'error'); return; }
         recordInquiry('Quote', name, phone, service);
-        const mailtoUrl = triggerEmailClient(
+        sendDirect(
           `Corporate Security Inquiry: ${service} - ${name}`,
           [
             'Hello Madhav Security Service Team,',
@@ -2746,7 +2794,6 @@
         );
         e.target.reset();
         closeModal('inquiryModal');
-        showEmailConfirmationToast(`Email prepared for ${OFFICIAL_EMAIL}. Please press Send in your email client.`, mailtoUrl);
       });
 
       document.getElementById('careerForm').addEventListener('submit', (e) => {
@@ -2759,7 +2806,7 @@
         if (!name) { showToast('Candidate name is required.', 'error'); return; }
         if (!isValidPhone(phone)) { showToast('Enter a valid 10-digit mobile number.', 'error'); return; }
         recordInquiry('Job', name, phone, `${role} - ${city} (${exp})`);
-        const mailtoUrl = triggerEmailClient(
+        sendDirect(
           `Job Application: ${role} (${city}) - ${name}`,
           [
             'Hello Madhav Security Service HR Team,',
@@ -2776,7 +2823,6 @@
         );
         e.target.reset();
         closeModal('careerModal');
-        showEmailConfirmationToast(`Job application email prepared for ${OFFICIAL_EMAIL}. Please press Send in your email client.`, mailtoUrl);
       });
 
       // ---------- Keyboard & Back to Top ----------
@@ -2810,5 +2856,8 @@
       if (window.lucide) lucide.createIcons();
     })();
   </script>
+<button id="themeFab" class="fab" type="button" aria-label="Toggle dark mode">◐</button>
+<a id="waFab" class="fab" href="https://wa.me/918922928172?text=Hello%20Madhav%20Security%20Service%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" style="font-size:24px" aria-hidden="true"></i>Chat with us</a>
+<script>document.getElementById('themeFab').onclick=function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};</script>
 </body>
 </html>
