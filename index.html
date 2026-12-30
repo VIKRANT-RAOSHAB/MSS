@@ -150,6 +150,7 @@ html.dark :is(input,select,textarea){background-color:#0b192c!important;color:#f
 .soc{display:flex;align-items:center;justify-content:center;padding:12px;border-radius:12px;color:#fff;font-weight:700;font-size:14px;text-align:center}
 .fab{position:fixed;right:20px;z-index:45;display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:999px;box-shadow:0 8px 24px #0005;font-weight:700}
 #waFab{bottom:calc(20px + env(safe-area-inset-bottom));padding:0 18px;background:#0b7a3b;color:#fff}
+#callFab{right:auto;left:16px;bottom:calc(20px + env(safe-area-inset-bottom));padding:0 18px;background:#b91c1c;color:#fff}
 #themeFab{bottom:calc(84px + env(safe-area-inset-bottom));width:52px;background:#0b192ccc;color:#fff;border:1px solid #fff4;font-size:22px}
 </style>
 <script>try{var t=localStorage.getItem('theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
@@ -204,7 +205,7 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
       <div class="flex items-center gap-2">
         <button type="button" data-open-modal="careerModal" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-medium transition">
           <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
-          Job Inquiry
+          Apply for Job
         </button>
         <button type="button" data-open-modal="inquiryModal" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold transition">
           <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
@@ -265,8 +266,9 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
       <a href="#reviews" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100">Reviews</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100">Contact</a>
       <div class="pt-2 flex flex-col gap-2">
+        <button type="button" data-open-modal="guardModal" class="w-full py-2.5 rounded-lg bg-red-700 text-white text-sm font-semibold">Call Now – Security Guard Required</button>
         <button type="button" data-open-modal="inquiryModal" class="w-full py-2.5 rounded-lg bg-navy-900 text-white text-sm font-semibold">Request Security Quote</button>
-        <button type="button" data-open-modal="careerModal" class="w-full py-2.5 rounded-lg border border-slate-300 text-slate-800 text-sm font-semibold">Job Inquiry</button>
+        <button type="button" data-open-modal="careerModal" class="w-full py-2.5 rounded-lg border border-slate-300 text-slate-800 text-sm font-semibold">Apply for Job</button>
       </div>
     </div>
   </header>
@@ -1400,20 +1402,13 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6"><h3 class="text-base font-bold text-navy-900 mb-3">Connect with us</h3><div class="logos"><a href="https://wa.me/918922928172?text=Hello%20Madhav%20Security%20Service%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" style="background:#0b7a3b" aria-hidden="true"></i><span>WhatsApp</span></a><a href="https://www.instagram.com/madhavsecurityservicesindia" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" style="background:#b52a6f" aria-hidden="true"></i><span>Instagram</span></a><a href="https://www.facebook.com/share/1CW9hr1s42/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f" style="background:#1462c4" aria-hidden="true"></i><span>Facebook</span></a><a href="https://www.linkedin.com/in/saurabh-yadav-27b804395" target="_blank" rel="noopener noreferrer" aria-label="Saurabh Yadav on LinkedIn"><i class="fa-brands fa-linkedin-in" style="background:#0a5c99" aria-hidden="true"></i><span>LinkedIn</span></a></div></div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6"><h3 class="text-base font-bold text-navy-900 mb-3">Connect with us</h3><div class="logos"><a href="https://wa.me/918155802479" data-open-modal="waModal" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" style="background:#0b7a3b" aria-hidden="true"></i><span>WhatsApp</span></a><a href="https://www.instagram.com/madhavsecurityservicesindia" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" style="background:#b52a6f" aria-hidden="true"></i><span>Instagram</span></a><a href="https://www.facebook.com/share/1CW9hr1s42/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f" style="background:#1462c4" aria-hidden="true"></i><span>Facebook</span></a><a href="https://www.linkedin.com/in/saurabh-yadav-27b804395" target="_blank" rel="noopener noreferrer" aria-label="Saurabh Yadav on LinkedIn"><i class="fa-brands fa-linkedin-in" style="background:#0a5c99" aria-hidden="true"></i><span>LinkedIn</span></a></div></div>
 
-          <div id="inquiryHistoryBox" class="hidden bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-navy-900">Your Recent Inquiries</span>
-              <span id="inquiryCountBadge" class="px-2 py-0.5 rounded-full bg-navy-900 text-white text-[11px] font-bold">0</span>
-            </div>
-            <div id="inquiryHistoryList" class="space-y-2 max-h-48 overflow-y-auto"></div>
           </div>
-        </div>
 
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8">
           <h3 class="text-2xl font-extrabold text-navy-900">Request Security & Manpower</h3>
-          <p class="text-sm text-slate-500 mt-1 mb-6">Submit your site requirement and it will be sent to madhavscrtsvcs@gmail.com.</p>
+          <p class="text-sm text-slate-500 mt-1 mb-6">Get a quotation: share your site requirement and our team will contact you. Quotation desk: 8826522816.</p>
 
           <form id="contactForm" class="space-y-4" novalidate>
             <div class="grid sm:grid-cols-2 gap-4">
@@ -1440,6 +1435,7 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
                 <select id="cService" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold-500"></select>
               </div>
             </div>
+            <div class="grid sm:grid-cols-2 gap-4"><div><label for="cCompany" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Company Name</label><input id="cCompany" type="text" maxlength="160"  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" /><p class="err-msg hidden text-xs text-rose-600 mt-1"></p></div><div><label for="cLocation" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Location *</label><input id="cLocation" type="text" maxlength="160" required  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" /><p class="err-msg hidden text-xs text-rose-600 mt-1"></p></div></div>
 
             <div>
               <label for="cMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Branch / Site Details & Requirements *</label>
@@ -1487,7 +1483,7 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
           <li><a href="#compliance" class="hover:text-amber-400 transition">Legal & Compliance</a></li>
           <li><a href="#branches" class="hover:text-amber-400 transition">Branches (UP)</a></li>
           <li><a href="#gallery" class="hover:text-amber-400 transition">Team Gallery</a></li>
-          <li><button type="button" data-open-modal="careerModal" class="hover:text-amber-400 transition">Job Inquiry</button></li>
+          <li><button type="button" data-open-modal="careerModal" class="hover:text-amber-400 transition">Apply for Job</button></li>
         </ul>
       </div>
 
@@ -1518,6 +1514,7 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
         <span>GSTIN: 09ABSFM6758L2Z5 • Your Safety, Our Responsibility.</span>
       </div>
     </div>
+  <div class="text-center text-xs pb-24"><a href="#admin" class="text-slate-500 hover:text-amber-400">Admin Login</a></div>
   </footer>
 
   <!-- Floating Back to Top -->
@@ -1567,8 +1564,8 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
       <div class="bg-navy-900 px-6 py-5 flex items-center justify-between shrink-0">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">24×7 Dispatch Desk</span>
-          <h3 id="inquiryModalTitle" class="text-lg font-extrabold text-white">Corporate / Security Inquiry</h3>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Get Quotation • 8826522816</span>
+          <h3 id="inquiryModalTitle" class="text-lg font-extrabold text-white">Get Quotation</h3>
         </div>
         <button type="button" data-close-modal="inquiryModal" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -1583,6 +1580,8 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
           <label for="mPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Mobile Number (10 digits) *</label>
           <input id="mPhone" type="tel" maxlength="10" required placeholder="10-digit mobile number" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
         </div>
+        <div><label for="mCompany" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Company Name</label><input id="mCompany" type="text" maxlength="160"  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" /></div>
+        <div><label for="mLocation" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Location *</label><input id="mLocation" type="text" maxlength="160" required  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" /></div>
         <div>
           <label for="mService" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Service *</label>
           <select id="mService" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold-500"></select>
@@ -1592,8 +1591,9 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
           <textarea id="mDetails" rows="4" required placeholder="Share city/branch, guard count, or preferred start date..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"></textarea>
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow transition">
-          Submit Security Inquiry
+          Get Quotation
         </button>
+        <a href="tel:+918826522816" class="block text-center text-sm font-semibold underline text-slate-600">Call 8826522816</a>
       </form>
     </div>
   </div>
@@ -1603,8 +1603,8 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
       <div class="bg-navy-900 px-6 py-5 flex items-center justify-between shrink-0">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Join Our Force</span>
-          <h3 id="careerModalTitle" class="text-lg font-extrabold text-white">Job / Career Inquiry</h3>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Apply for Job • 8172859789</span>
+          <h3 id="careerModalTitle" class="text-lg font-extrabold text-white">Apply for Job</h3>
         </div>
         <button type="button" data-close-modal="careerModal" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -1632,7 +1632,7 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label for="jRole" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Preferred Role</label>
+            <label for="jRole" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Job Profile *</label>
             <select id="jRole" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold-500">
               <option value="Security Guard">Security Guard</option>
               <option value="Gunman">Gunman</option>
@@ -1655,9 +1655,40 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
             </select>
           </div>
         </div>
+        <div><label for="jAddress" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Address *</label><textarea id="jAddress" rows="3" maxlength="2000" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"></textarea></div>
         <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow transition">
           Submit Job Application
         </button>
+        <a href="tel:+918172859789" class="block text-center text-sm font-semibold underline text-slate-600">Call 8172859789</a>
+      </form>
+    </div>
+  </div>
+
+
+  <div id="waModal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/75 modal-backdrop" role="dialog" aria-modal="true" aria-label="WhatsApp Inquiry">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-navy-900 px-6 py-5 flex items-center justify-between shrink-0">
+        <div><span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">WhatsApp • 8155802479</span><h3 class="text-lg font-extrabold text-white">WhatsApp Inquiry</h3></div>
+        <button type="button" data-close-modal="waModal" aria-label="Close" class="p-2 rounded-lg text-white hover:bg-white/10 text-xl leading-none">&times;</button>
+      </div>
+      <form id="waForm" class="p-6 space-y-4 overflow-y-auto" novalidate>
+        <div><label for="wName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Name *</label><input id="wName" type="text" maxlength="160" required  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" /></div><div><label for="wPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Mobile Number *</label><input id="wPhone" type="tel" maxlength="10" inputmode="numeric" required  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" /></div><div><label for="wMsg" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Message *</label><textarea id="wMsg" rows="3" maxlength="2000" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"></textarea></div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow">Save &amp; Open WhatsApp</button>
+        
+      </form>
+    </div>
+  </div>
+
+  <div id="guardModal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/75 modal-backdrop" role="dialog" aria-modal="true" aria-label="Security Guard Required">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-navy-900 px-6 py-5 flex items-center justify-between shrink-0">
+        <div><span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Call Now • 8922928172</span><h3 class="text-lg font-extrabold text-white">Security Guard Required</h3></div>
+        <button type="button" data-close-modal="guardModal" aria-label="Close" class="p-2 rounded-lg text-white hover:bg-white/10 text-xl leading-none">&times;</button>
+      </div>
+      <form id="guardForm" class="p-6 space-y-4 overflow-y-auto" novalidate>
+        <div><label for="gName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Customer Name *</label><input id="gName" type="text" maxlength="160" required  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" /></div><div><label for="gPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Mobile Number *</label><input id="gPhone" type="tel" maxlength="10" inputmode="numeric" required  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" /></div><div><label for="gCompany" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Company Name</label><input id="gCompany" type="text" maxlength="160"  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" /></div><div><label for="gReq" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Security Staff Requirement *</label><textarea id="gReq" rows="3" maxlength="2000" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"></textarea></div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow">Save &amp; Call Now</button>
+        <a href="tel:+918922928172" class="block text-center text-sm font-semibold underline text-slate-600">Urgent? Call 8922928172 directly</a>
       </form>
     </div>
   </div>
@@ -1715,7 +1746,19 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
   </div>
 
   <!-- Toast Container -->
-  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 sm:left-5 sm:translate-x-0 z-50 flex flex-col gap-2 w-[92vw] sm:w-auto max-w-md pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-24 left-1/2 -translate-x-1/2 sm:left-5 sm:translate-x-0 z-50 flex flex-col gap-2 w-[92vw] sm:w-auto max-w-md pointer-events-none"></div>
+
+  <script>
+    /* =====================================================
+       DATABASE SETTINGS  —  सिर्फ़ ये 2 lines भरनी हैं
+       Supabase > Project Settings > API से copy करें
+       anon / publishable key ही डालें। service_role / secret key कभी नहीं।
+       ===================================================== */
+    window.MSS_DB = {
+      url: '',   // जैसे 'https://abcdxyz.supabase.co'
+      key: ''    // anon या publishable key
+    };
+  </script>
 
   <script>
     (function () {
@@ -2126,21 +2169,18 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
         selectedStars: 5,
         baseRatingSum: 10,
         baseRatingCount: 2,
-        userReviews: [],
-        inquiries: []
+        userReviews: []
       };
 
       try {
         const sr = localStorage.getItem('madhav_sec_reviews');
         if (sr) { const p = JSON.parse(sr); if (Array.isArray(p)) state.userReviews = p; }
-        const si = localStorage.getItem('madhav_sec_inquiries');
-        if (si) { const p = JSON.parse(si); if (Array.isArray(p)) state.inquiries = p; }
+        localStorage.removeItem('madhav_sec_inquiries');
       } catch (err) {}
 
       function saveState() {
         try {
           localStorage.setItem('madhav_sec_reviews', JSON.stringify(state.userReviews));
-          localStorage.setItem('madhav_sec_inquiries', JSON.stringify(state.inquiries));
         } catch (err) {}
       }
 
@@ -2434,7 +2474,7 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
           return;
         }
         const openBtn = e.target.closest('[data-open-modal]');
-        if (openBtn) { openModal(openBtn.dataset.openModal); return; }
+        if (openBtn) { e.preventDefault(); openModal(openBtn.dataset.openModal); return; }
         const closeBtn = e.target.closest('[data-close-modal]');
         if (closeBtn) { closeModal(closeBtn.dataset.closeModal); return; }
         if (e.target.classList.contains('modal')) closeModal(e.target.id);
@@ -2643,187 +2683,96 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
       });
 
       // ---------- Forms ----------
-      function renderInquiryHistory() {
-        const box = document.getElementById('inquiryHistoryBox');
-        const list = document.getElementById('inquiryHistoryList');
-        const badge = document.getElementById('inquiryCountBadge');
-        if (state.inquiries.length === 0) { box.classList.add('hidden'); return; }
-        box.classList.remove('hidden');
-        badge.textContent = String(state.inquiries.length);
-        list.innerHTML = state.inquiries
-          .slice()
-          .reverse()
-          .map(
-            (inq) => `
-          <div class="bg-white rounded-xl border border-slate-200 p-3 text-xs space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-navy-900">${escapeHtml(inq.type)}: ${escapeHtml(inq.service)}</span>
-              <span class="text-slate-400 shrink-0">${escapeHtml(inq.time)}</span>
-            </div>
-            <div class="text-slate-600">${escapeHtml(inq.name)} • ${escapeHtml(inq.phone)}</div>
-          </div>
-        `
-          )
-          .join('');
-      }
-
-      function recordInquiry(type, name, phone, service) {
-        state.inquiries.push({
-          type,
-          name,
-          phone,
-          service,
-          time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
-        });
-        saveState();
-        renderInquiryHistory();
-      }
-
       const OFFICIAL_EMAIL = 'madhavscrtsvcs@gmail.com';
-
-      function sendDirect(subject, bodyLines) {
-        const body = bodyLines.join('\n');
-        const mailtoUrl = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        showToast('Sending your request…');
-        fetch(`https://formsubmit.co/ajax/${OFFICIAL_EMAIL}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ _subject: subject, message: body })
-        })
-          .then((r) => r.json())
-          .then((d) => {
-            if (String(d.success) !== 'true') throw new Error(d.message);
-            showToast('Sent. Our team will contact you.');
-          })
-          .catch(() => showEmailConfirmationToast('Could not send. Please use the email app link below.', mailtoUrl));
-      }
-
-      function showEmailConfirmationToast(message, mailtoUrl) {
-        const container = document.getElementById('toastContainer');
-        const toast = document.createElement('div');
-        toast.className = 'toast-enter pointer-events-auto flex flex-col gap-2 px-4 py-3.5 rounded-xl border shadow-2xl text-sm bg-navy-900 text-white border-gold-500/70 max-w-sm';
-        toast.innerHTML = `
-          <div class="flex items-start gap-2.5">
-            <i data-lucide="mail-check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-            <span class="font-medium leading-snug">${escapeHtml(message)}</span>
-          </div>
-          <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/15">
-            <a href="${mailtoUrl}" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Open email app</a>
-            <button type="button" class="close-toast text-xs text-slate-400 hover:text-white">Dismiss</button>
-          </div>
-        `;
-        container.appendChild(toast);
-        if (window.lucide) lucide.createIcons({ nodes: [toast] });
-        toast.querySelector('.close-toast').addEventListener('click', () => toast.remove());
-        setTimeout(() => {
-          if (toast.parentNode) {
-            toast.style.opacity = '0';
-            toast.style.transition = 'opacity 0.25s ease';
-            setTimeout(() => toast.remove(), 260);
-          }
-        }, 7000);
-      }
+      const DESK = { whatsapp: '8155802479', job: '8172859789', quotation: '8826522816', guard: '8922928172' };
+      const LABEL = { whatsapp: 'WhatsApp Inquiry', job: 'Job Application', quotation: 'Quotation Request', guard: 'Security Guard Required' };
 
       function isValidPhone(v) { return /^\d{10}$/.test(v.trim()); }
+      const val = (id) => document.getElementById(id).value.trim();
 
-      document.getElementById('contactForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const form = e.target;
+      // Email alert (FormSubmit). पहली बार inbox में आए activation link को click करना होता है।
+      function emailAlert(d) {
+        fetch(`https://formsubmit.co/ajax/${OFFICIAL_EMAIL}`, {
+          method: 'POST', keepalive: true,
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            _subject: `New ${LABEL[d.type]} - ${d.name}`,
+            message: `${LABEL[d.type]}\nName: ${d.name}\nMobile: ${d.mobile}\nDesk: ${DESK[d.type]}\nFull details: website Admin Panel`
+          })
+        }).catch(() => {});
+      }
+
+      async function saveLead(d) {
+        const db = window.MSS_DB || {};
+        emailAlert(d);
+        if (!db.url || !db.key) return false;
+        const headers = { apikey: db.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' };
+        if (db.key.startsWith('eyJ')) headers.Authorization = `Bearer ${db.key}`;
+        try {
+          const r = await fetch(`${db.url.replace(/\/+$/, '')}/rest/v1/leads`, { method: 'POST', keepalive: true, headers, body: JSON.stringify(d) });
+          return r.ok;
+        } catch (err) { return false; }
+      }
+
+      function checkBasics(name, phone, rest) {
+        if (!name || rest.some((v) => !v)) { showToast('Please complete all required fields.', 'error'); return false; }
+        if (!isValidPhone(phone)) { showToast('Enter a valid 10-digit mobile number.', 'error'); return false; }
+        return true;
+      }
+
+      async function finish(form, data, modalId) {
+        const btn = form.querySelector('[type="submit"]');
+        btn.disabled = true;
+        const ok = await saveLead(data);
+        btn.disabled = false;
+        if (ok) {
+          showToast('Received. Our team will contact you.');
+          form.reset();
+          if (modalId) closeModal(modalId);
+        } else {
+          showToast(`Could not save online. Please call ${DESK[data.type]}.`, 'error');
+        }
+        return ok;
+      }
+
+      function onSubmit(id, handler) {
+        document.getElementById(id).addEventListener('submit', (e) => { e.preventDefault(); handler(e.target); });
+      }
+
+      onSubmit('contactForm', (form) => {
         form.querySelectorAll('.err-msg').forEach((p) => p.classList.add('hidden'));
-        const nameEl = document.getElementById('cName');
-        const phoneEl = document.getElementById('cPhone');
-        const emailEl = document.getElementById('cEmail');
-        const serviceEl = document.getElementById('cService');
-        const msgEl = document.getElementById('cMessage');
-        let valid = true;
-        if (!nameEl.value.trim()) { nameEl.nextElementSibling.textContent = 'Name is required.'; nameEl.nextElementSibling.classList.remove('hidden'); valid = false; }
-        if (!isValidPhone(phoneEl.value)) { phoneEl.nextElementSibling.textContent = 'Enter a valid 10-digit mobile number.'; phoneEl.nextElementSibling.classList.remove('hidden'); valid = false; }
-        if (emailEl.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) { emailEl.nextElementSibling.textContent = 'Enter a valid email address.'; emailEl.nextElementSibling.classList.remove('hidden'); valid = false; }
-        if (!msgEl.value.trim()) { msgEl.nextElementSibling.textContent = 'Please describe your requirement.'; msgEl.nextElementSibling.classList.remove('hidden'); valid = false; }
-        if (!valid) { showToast('Please fix the highlighted fields.', 'error'); return; }
-        const cname = nameEl.value.trim();
-        const cphone = phoneEl.value.trim();
-        const cemail = emailEl.value.trim() || 'Not provided';
-        const cservice = serviceEl.value;
-        const cmsg = msgEl.value.trim();
-        recordInquiry('Quote', cname, cphone, cservice);
-        sendDirect(
-          `Security Inquiry: ${cservice} - ${cname}`,
-          [
-            'Hello Madhav Security Service Team,',
-            '',
-            'New website inquiry details:',
-            `Name: ${cname}`,
-            `Mobile: ${cphone}`,
-            `Email: ${cemail}`,
-            `Service Needed: ${cservice}`,
-            '',
-            'Site Details & Requirements:',
-            cmsg,
-            '',
-            'Sent from the Madhav Security Service website.'
-          ]
-        );
-        form.reset();
+        const email = val('cEmail');
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid email address.', 'error'); return; }
+        if (!checkBasics(val('cName'), val('cPhone'), [val('cLocation'), val('cMessage')])) return;
+        finish(form, { type: 'quotation', name: val('cName'), mobile: val('cPhone'), email, company: val('cCompany'), location: val('cLocation'), requirement: `${val('cService')}: ${val('cMessage')}`.slice(0, 2000) });
       });
 
-      document.getElementById('modalInquiryForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('mName').value.trim();
-        const phone = document.getElementById('mPhone').value.trim();
-        const service = document.getElementById('mService').value;
-        const details = document.getElementById('mDetails').value.trim();
-        if (!name || !details) { showToast('Please complete all required fields.', 'error'); return; }
-        if (!isValidPhone(phone)) { showToast('Enter a valid 10-digit mobile number.', 'error'); return; }
-        recordInquiry('Quote', name, phone, service);
-        sendDirect(
-          `Corporate Security Inquiry: ${service} - ${name}`,
-          [
-            'Hello Madhav Security Service Team,',
-            '',
-            'New corporate inquiry details:',
-            `Name / Organization: ${name}`,
-            `Mobile: ${phone}`,
-            `Service Needed: ${service}`,
-            '',
-            'Requirement Details:',
-            details,
-            '',
-            'Sent from the Madhav Security Service website.'
-          ]
-        );
-        e.target.reset();
-        closeModal('inquiryModal');
+      onSubmit('modalInquiryForm', (form) => {
+        if (!checkBasics(val('mName'), val('mPhone'), [val('mLocation'), val('mDetails')])) return;
+        finish(form, { type: 'quotation', name: val('mName'), mobile: val('mPhone'), company: val('mCompany'), location: val('mLocation'), requirement: `${val('mService')}: ${val('mDetails')}`.slice(0, 2000) }, 'inquiryModal');
       });
 
-      document.getElementById('careerForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('jName').value.trim();
-        const phone = document.getElementById('jPhone').value.trim();
-        const role = document.getElementById('jRole').value;
-        const city = document.getElementById('jCity').value;
-        const exp = document.getElementById('jExp').value;
-        if (!name) { showToast('Candidate name is required.', 'error'); return; }
-        if (!isValidPhone(phone)) { showToast('Enter a valid 10-digit mobile number.', 'error'); return; }
-        recordInquiry('Job', name, phone, `${role} - ${city} (${exp})`);
-        sendDirect(
-          `Job Application: ${role} (${city}) - ${name}`,
-          [
-            'Hello Madhav Security Service HR Team,',
-            '',
-            'New job application details:',
-            `Candidate Name: ${name}`,
-            `Mobile: ${phone}`,
-            `Preferred Role: ${role}`,
-            `Preferred City: ${city}`,
-            `Experience: ${exp}`,
-            '',
-            'Sent from the Madhav Security Service website.'
-          ]
-        );
-        e.target.reset();
-        closeModal('careerModal');
+      onSubmit('careerForm', (form) => {
+        if (!checkBasics(val('jName'), val('jPhone'), [val('jAddress')])) return;
+        finish(form, { type: 'job', name: val('jName'), mobile: val('jPhone'), address: val('jAddress').slice(0, 500), location: val('jCity'), job_profile: val('jRole'), message: `Experience: ${val('jExp')}` }, 'careerModal');
       });
+
+      onSubmit('waForm', (form) => {
+        const name = val('wName'), mobile = val('wPhone'), message = val('wMsg');
+        if (!checkBasics(name, mobile, [message])) return;
+        // popup blocker से बचने के लिए WhatsApp तुरंत खोलें; save साथ-साथ चलता है
+        const url = `https://wa.me/91${DESK.whatsapp}?text=${encodeURIComponent(`Name: ${name}\nMobile: ${mobile}\n${message}`)}`;
+        const win = window.open(url, '_blank');
+        finish(form, { type: 'whatsapp', name, mobile, message }, 'waModal').then(() => { if (!win) window.location.href = url; });
+        if (win) win.opener = null;
+      });
+
+      onSubmit('guardForm', (form) => {
+        const data = { type: 'guard', name: val('gName'), mobile: val('gPhone'), company: val('gCompany'), requirement: val('gReq') };
+        if (!checkBasics(data.name, data.mobile, [data.requirement])) return;
+        finish(form, data, 'guardModal').then(() => { window.location.href = `tel:+91${DESK.guard}`; });
+      });
+
 
       // ---------- Keyboard & Back to Top ----------
       document.addEventListener('keydown', (e) => {
@@ -2852,12 +2801,277 @@ a,button{transition:transform .18s,background-color .18s,color .18s}
       renderGallery();
       renderStarPicker();
       renderReviews();
-      renderInquiryHistory();
       if (window.lucide) lucide.createIcons();
     })();
   </script>
+<button id="callFab" class="fab" type="button" data-open-modal="guardModal">&#128222; Call Now</button>
 <button id="themeFab" class="fab" type="button" aria-label="Toggle dark mode">◐</button>
-<a id="waFab" class="fab" href="https://wa.me/918922928172?text=Hello%20Madhav%20Security%20Service%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" style="font-size:24px" aria-hidden="true"></i>Chat with us</a>
+<a id="waFab" class="fab" href="https://wa.me/918155802479" data-open-modal="waModal" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" style="font-size:24px" aria-hidden="true"></i>Chat with us</a>
 <script>document.getElementById('themeFab').onclick=function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};</script>
+<!-- ================= ADMIN PANEL (#admin) ================= -->
+<style>
+#adm{position:fixed;inset:0;z-index:100;overflow:auto;background:#eef2f7;color:#0f172a;font:14px/1.45 Inter,system-ui,sans-serif}
+#adm[hidden],#adm [hidden]{display:none!important}
+#adm *{box-sizing:border-box}
+#adm header{position:static;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px;background:#0b192c;color:#fff}
+#adm main{padding:16px;max-width:1300px;margin:auto}
+#adm button,#adm a.btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer;text-decoration:none}
+#adm button.pri{background:#d99b26;border-color:#d99b26;color:#071220}
+#adm input,#adm select,#adm textarea{border:1px solid #cbd5e1!important;background:#fff!important;color:#0f172a!important;border-radius:8px;padding:8px 10px;font:inherit;max-width:100%}
+#adm .box{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px}
+#adm .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+#adm .cards button{text-align:left;padding:14px}
+#adm .cards button[aria-pressed=true]{outline:3px solid #d99b26}
+#adm .cards b{display:block;font-size:28px}
+#adm .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+#adm .scroll{overflow:auto;padding:0}
+#adm table{width:100%;border-collapse:collapse;min-width:900px}
+#adm th,#adm td{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+#adm th{font-size:11px;text-transform:uppercase;color:#64748b}
+#adm td.det{max-width:320px;white-space:pre-wrap;overflow-wrap:anywhere}
+#adm tr.new{background:#fef3c7}
+#adm form.col{display:grid;gap:10px}
+#adm .badge{background:#dc2626;color:#fff;border-radius:99px;padding:2px 9px;font-weight:700}
+#adm .msg{color:#b91c1c;font-weight:600}
+</style>
+<div id="adm" hidden>
+  <header>
+    <strong>MADHAV SECURITY SERVICE — Admin</strong>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span id="admBadge" class="badge" hidden></span>
+      <button type="button" id="admNotify" hidden>🔔 Notifications On करें</button>
+      <button type="button" id="admOut" hidden>Logout</button>
+      <a class="btn" href="#home">Website</a>
+    </div>
+  </header>
+  <main>
+    <div id="admSetup" class="box" hidden><b>Database अभी जुड़ा नहीं है।</b><p>इस HTML फ़ाइल में <code>window.MSS_DB</code> के अंदर Supabase का URL और anon key भरें, और setup SQL फ़ाइल Run करें।</p></div>
+    <form id="admLogin" class="box col" style="max-width:360px;margin:40px auto" hidden>
+      <b>Admin Login</b>
+      <input id="admEmail" type="email" placeholder="Email" autocomplete="username" required>
+      <input id="admPass" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button class="pri">Login</button>
+      <span id="admErr" class="msg"></span>
+    </form>
+    <div id="admDash" hidden>
+      <div class="cards" id="admCards"></div>
+      <div class="bar">
+        <input id="admQ" type="search" placeholder="Search: नाम, मोबाइल, company..." style="flex:1;min-width:200px">
+        <select id="admType" aria-label="Type"><option value="">All types</option></select>
+        <select id="admStatus" aria-label="Status"><option value="">All status</option><option>Pending</option><option>Approved</option><option>Rejected</option></select>
+        <label>From <input id="admFrom" type="date"></label>
+        <label>To <input id="admTo" type="date"></label>
+      </div>
+      <div class="bar">
+        <button type="button" class="pri" id="admXls">⬇ Excel Export</button>
+        <button type="button" id="admAdd">＋ Call / WhatsApp Entry</button>
+        <button type="button" id="admRefresh">↻ Refresh</button>
+        <span id="admInfo"></span><span id="admFail" class="msg"></span>
+      </div>
+      <form id="admManual" class="box col" style="margin-bottom:12px" hidden>
+        <b>फ़ोन / WhatsApp / walk-in बातचीत की entry</b>
+        <div class="bar" style="margin:0">
+          <select name="type"></select>
+          <select name="source"><option value="phone">Phone call</option><option value="whatsapp">WhatsApp chat</option><option value="walk-in">Walk-in</option></select>
+          <input name="name" placeholder="Name *" maxlength="120" required>
+          <input name="mobile" placeholder="Mobile (10 digits) *" pattern="[0-9]{10}" maxlength="10" required>
+          <input name="company" placeholder="Company" maxlength="160">
+          <input name="location" placeholder="Location" maxlength="160">
+          <input name="address" placeholder="Address" maxlength="500">
+          <input name="job_profile" placeholder="Job Profile" maxlength="160">
+        </div>
+        <textarea name="notes" rows="2" maxlength="2000" placeholder="क्या बात हुई / requirement"></textarea>
+        <div><button class="pri">Save Entry</button></div>
+      </form>
+      <div class="box scroll"><table>
+        <thead><tr><th>Date &amp; Time</th><th>Type / Number</th><th>Name / Mobile</th><th>Details</th><th>Status</th><th>Admin Notes</th></tr></thead>
+        <tbody id="admRows"></tbody>
+      </table></div>
+    </div>
+  </main>
+</div>
+<script>
+(function () {
+  'use strict';
+  const TYPES = {
+    whatsapp: ['WhatsApp Inquiry', '8155802479'],
+    job: ['Job Application', '8172859789'],
+    quotation: ['Quotation', '8826522816'],
+    guard: ['Guard Required', '8922928172']
+  };
+  const $ = (id) => document.getElementById(id);
+  const cfg = window.MSS_DB || {};
+  let sb, rows = [], timer, unread = 0, fresh = new Set(), audio;
+  const baseTitle = document.title;
+
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+  const when = (s) => new Date(s).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
+  const istDay = (s) => new Date(s).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  const details = (r) => [['Company', r.company], ['Location', r.location], ['Address', r.address], ['Job', r.job_profile], ['Requirement', r.requirement], ['Message', r.message], ['Email', r.email]]
+    .filter((x) => x[1]).map((x) => `${x[0]}: ${x[1]}`).join('\n');
+
+  Object.entries(TYPES).forEach(([k, v]) => {
+    $('admType').add(new Option(v[0], k));
+    $('admManual').elements.type.add(new Option(`${v[0]} (${v[1]})`, k));
+  });
+
+  const loadScript = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Library load नहीं हुई, internet check करें')); document.head.appendChild(s); });
+
+  function view(name) {
+    ['admSetup', 'admLogin', 'admDash'].forEach((id) => { $(id).hidden = id !== name; });
+    $('admOut').hidden = name !== 'admDash';
+    $('admNotify').hidden = name !== 'admDash' || !('Notification' in window) || Notification.permission === 'granted';
+  }
+
+  async function open() {
+    $('adm').hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    if (!cfg.url || !cfg.key) return view('admSetup');
+    try {
+      if (!sb) {
+        await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js');
+        sb = window.supabase.createClient(cfg.url, cfg.key);
+      }
+      const { data } = await sb.auth.getSession();
+      data.session ? start() : view('admLogin');
+    } catch (e) { view('admLogin'); $('admErr').textContent = e.message; }
+  }
+
+  async function start() {
+    const { data: ok, error } = await sb.rpc('is_admin');
+    if (error || !ok) { await sb.auth.signOut(); view('admLogin'); $('admErr').textContent = error ? error.message : 'इस account को Admin access नहीं है।'; return; }
+    view('admDash');
+    await load(true);
+    clearInterval(timer);
+    timer = setInterval(() => load(false), 20000);
+  }
+
+  // सारे records 1000-1000 करके लाता है
+  async function load(first) {
+    const all = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await sb.from('leads').select('*').order('created_at', { ascending: false }).order('id').range(from, from + 999);
+      if (error) { $('admFail').textContent = 'Load error: ' + error.message; return; }
+      all.push(...data);
+      if (data.length < 1000) break;
+    }
+    $('admFail').textContent = '';
+    if (!first) {
+      const known = new Set(rows.map((r) => r.id));
+      const added = all.filter((r) => !known.has(r.id) && r.source === 'website');
+      if (added.length) notify(added);
+    }
+    rows = all;
+    // notes लिखते समय table दोबारा न बनाएँ
+    if (first || !$('admRows').contains(document.activeElement)) render();
+  }
+
+  function notify(added) {
+    added.forEach((r) => fresh.add(r.id));
+    unread += added.length;
+    $('admBadge').textContent = `${unread} new`;
+    $('admBadge').hidden = false;
+    document.title = `(${unread}) ${baseTitle}`;
+    const kinds = { job: 'नया Job आवेदन', quotation: 'नया Quotation', guard: 'नई Customer Inquiry (Guard)', whatsapp: 'नई Customer Inquiry (WhatsApp)' };
+    if ('Notification' in window && Notification.permission === 'granted') {
+      added.slice(0, 3).forEach((r) => { try { new Notification(kinds[r.type], { body: `${r.name} • ${r.mobile}`, tag: r.id }); } catch (e) {} });
+    }
+    try {
+      audio = audio || new AudioContext();
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.connect(g); g.connect(audio.destination); g.gain.value = 0.15; o.frequency.value = 880; o.start(); o.stop(audio.currentTime + 0.35);
+    } catch (e) {}
+  }
+
+  function filtered() {
+    const q = $('admQ').value.trim().toLowerCase(), t = $('admType').value, s = $('admStatus').value, f = $('admFrom').value, to = $('admTo').value;
+    return rows.filter((r) => (!t || r.type === t) && (!s || r.status === s) && (!f || istDay(r.created_at) >= f) && (!to || istDay(r.created_at) <= to)
+      && (!q || [r.name, r.mobile, details(r), r.notes, TYPES[r.type].join(' ')].join(' ').toLowerCase().includes(q)));
+  }
+
+  function render() {
+    $('admCards').replaceChildren(...Object.entries(TYPES).map(([k, v]) => {
+      const mine = rows.filter((r) => r.type === k);
+      const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', String($('admType').value === k));
+      b.append(el('span', `${v[0]} • ${v[1]}`), el('b', mine.length), el('span', `${mine.filter((r) => r.status === 'Pending').length} pending`));
+      b.onclick = () => { $('admType').value = $('admType').value === k ? '' : k; render(); };
+      return b;
+    }));
+    const list = filtered();
+    $('admInfo').textContent = `${list.length} / ${rows.length} records`;
+    $('admRows').replaceChildren(...list.map((r) => {
+      const tr = el('tr', null, fresh.has(r.id) ? 'new' : '');
+      const type = el('td'); type.append(el('b', TYPES[r.type][0]), el('br'), el('span', `${TYPES[r.type][1]} • ${r.source}`));
+      const who = el('td'); const tel = el('a', r.mobile); tel.href = `tel:+91${r.mobile}`; who.append(el('b', r.name), el('br'), tel);
+      const st = el('select'); ['Pending', 'Approved', 'Rejected'].forEach((x) => st.add(new Option(x, x, false, x === r.status)));
+      st.onchange = () => update(r, { status: st.value });
+      const note = el('textarea'); note.rows = 2; note.maxLength = 2000; note.value = r.notes || '';
+      note.onchange = () => update(r, { notes: note.value });
+      const c1 = el('td'), c2 = el('td'); c1.append(st); c2.append(note);
+      tr.append(el('td', when(r.created_at)), type, who, el('td', details(r), 'det'), c1, c2);
+      return tr;
+    }));
+    if (!list.length) { const td = el('td', 'कोई record नहीं'); td.colSpan = 6; const tr = el('tr'); tr.append(td); $('admRows').append(tr); }
+  }
+
+  async function update(r, patch) {
+    const { data, error } = await sb.from('leads').update(patch).eq('id', r.id).select('id');
+    if (error || !data.length) { $('admFail').textContent = 'Save नहीं हुआ: ' + (error ? error.message : 'permission'); return; }
+    $('admFail').textContent = '';
+    Object.assign(rows.find((x) => x.id === r.id) || r, patch);
+    if ('status' in patch) render();
+  }
+
+  async function excel() {
+    const data = filtered().map((r) => ({
+      'Date & Time': when(r.created_at), Type: TYPES[r.type][0], 'Desk Number': TYPES[r.type][1], Name: r.name, Mobile: r.mobile,
+      Company: r.company || '', Location: r.location || '', Address: r.address || '', 'Job Profile': r.job_profile || '',
+      Requirement: r.requirement || '', Message: r.message || '', Email: r.email || '', Status: r.status, Source: r.source, Notes: r.notes || ''
+    }));
+    if (!data.length) { $('admFail').textContent = 'Export के लिए कोई record नहीं है।'; return; }
+    try {
+      if (!window.XLSX) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+      const ws = XLSX.utils.json_to_sheet(data);
+      ws['!cols'] = Object.keys(data[0]).map((k) => ({ wch: ['Address', 'Requirement', 'Message', 'Notes'].includes(k) ? 40 : 18 }));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Records');
+      XLSX.writeFile(wb, `madhav-records-${istDay(Date.now())}.xlsx`);
+    } catch (e) { $('admFail').textContent = e.message; }
+  }
+
+  $('admLogin').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!sb) return;
+    $('admErr').textContent = '';
+    const { error } = await sb.auth.signInWithPassword({ email: $('admEmail').value.trim(), password: $('admPass').value });
+    $('admPass').value = '';
+    if (error) $('admErr').textContent = 'Login failed: ' + error.message; else start();
+  });
+  $('admManual').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target, btn = form.querySelector('button');
+    btn.disabled = true;
+    const { error } = await sb.from('leads').insert(Object.fromEntries(new FormData(form)));
+    btn.disabled = false;
+    if (error) { $('admFail').textContent = 'Save नहीं हुआ: ' + error.message; return; }
+    form.reset(); form.hidden = true; load(true);
+  });
+  $('admOut').onclick = async () => { clearInterval(timer); await sb.auth.signOut(); rows = []; $('admRows').replaceChildren(); view('admLogin'); };
+  $('admNotify').onclick = async () => { if (await Notification.requestPermission() === 'granted') $('admNotify').hidden = true; audio = audio || new AudioContext(); };
+  $('admRefresh').onclick = () => load(true);
+  $('admAdd').onclick = () => { $('admManual').hidden = !$('admManual').hidden; };
+  $('admXls').onclick = excel;
+  $('admBadge').onclick = () => { unread = 0; fresh.clear(); $('admBadge').hidden = true; document.title = baseTitle; render(); };
+  ['admQ', 'admType', 'admStatus', 'admFrom', 'admTo'].forEach((id) => $(id).addEventListener('input', render));
+
+  function route() {
+    if (location.hash === '#admin') open();
+    else { $('adm').hidden = true; document.documentElement.style.overflow = ''; }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+
 </body>
 </html>
